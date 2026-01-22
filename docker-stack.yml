@@ -1,0 +1,78 @@
+version: "3.9"
+
+services:
+  datadog-agent:
+    image: wwongpai/datadog-agent:latest
+    environment:
+      DD_API_KEY: "<YOUR_DATADOG_API_KEY>"
+      DD_SITE: "datadoghq.com"
+      DD_LOGS_ENABLED: "true"
+      DD_LOGS_CONFIG_CONTAINER_COLLECT_ALL: "true"
+      DD_APM_ENABLED: "true"
+      DD_APM_NON_LOCAL_TRAFFIC: "true"
+      DD_DOGSTATSD_NON_LOCAL_TRAFFIC: "true"
+      DD_APM_INSTRUMENTATION_ENABLED: "true"
+      DD_ENV: "demo"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc:/host/proc:ro
+      - /sys/fs/cgroup:/host/sys/fs/cgroup:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    deploy:
+      mode: global
+      restart_policy:
+        condition: on-failure
+    networks:
+      - app-net
+
+  springboot-app:
+    image: wwongpai/springboot-ssi-demo:latest
+    environment:
+      DD_SERVICE: "springboot-app"
+      DD_ENV: "demo"
+      DD_VERSION: "1.0.0"
+      DD_LOGS_INJECTION: "true"
+      DD_TRACE_ENABLED: "true"
+      DD_TRACE_DEBUG: "true"
+      DD_AGENT_HOST: "ssi-demo_datadog-agent"
+      DD_TRACE_AGENT_PORT: "8126"
+    labels:
+      com.datadoghq.tags.service: "springboot-app"
+      com.datadoghq.tags.env: "demo"
+      com.datadoghq.tags.version: "1.0.0"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - datadog-agent
+    networks:
+      - app-net
+
+  laravel-app:
+    image: wwongpai/laravel-ssi-demo:latest
+    environment:
+      APP_ENV: "local"
+      APP_DEBUG: "true"
+      APP_KEY: "base64:5sM7lQ9xG8q4uB7d9cX2fH+qGmTt0KpVn1rZ3yA1b2c="
+      LOG_CHANNEL: "stderr"
+      DD_SERVICE: "laravel-app"
+      DD_ENV: "demo"
+      DD_VERSION: "1.0.0"
+      DD_LOGS_INJECTION: "true"
+      DD_TRACE_ENABLED: "true"
+      DD_TRACE_DEBUG: "true"
+      DD_AGENT_HOST: "ssi-demo_datadog-agent"
+      DD_TRACE_AGENT_PORT: "8126"
+    labels:
+      com.datadoghq.tags.service: "laravel-app"
+      com.datadoghq.tags.env: "demo"
+      com.datadoghq.tags.version: "1.0.0"
+    ports:
+      - "8081:80"
+    depends_on:
+      - datadog-agent
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: overlay
