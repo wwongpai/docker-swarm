@@ -1,4 +1,4 @@
-# Datadog Docker Swarm SSI Showcase
+# Datadog Docker Swarm Showcase
 
 This repo is a minimal Docker Swarm stack that demonstrates Datadog APM with a
 Java Spring Boot app and a PHP Laravel app. It includes images with and without
