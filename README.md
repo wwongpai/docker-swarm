@@ -5,7 +5,8 @@ Java Spring Boot app and a PHP Laravel app. It includes images with and without
 APM instrumentation so you can compare baseline vs traced services.
 
 References:
-- Single Step APM Instrumentation on Docker: https://docs.datadoghq.com/tracing/trace_collection/single-step-apm/docker/
+- Docker Agent: https://docs.datadoghq.com/containers/docker/?tab=linux
+- Tracing Docker Apps: https://docs.datadoghq.com/containers/docker/apm/?tab=linux
 - Unified Service Tagging (Docker): https://docs.datadoghq.com/getting_started/tagging/unified_service_tagging/?tab=docker#containerized-environment
 - Sync Datadog images with a private registry: https://docs.datadoghq.com/containers/guide/sync_container_images
 
